@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wuwa Pulls Sim</title>
+    <link rel="stylesheet" href="resources/styles.css">
+</head>
+<body>
+    <div class="background" aria-hidden="true"></div>
+
+    <main class="page-content">
+        <section class="pull-setup-container" aria-label="Pull setup">
+            <div class="pull-setup">
+                <p>Enter pulls available:</p>
+                <input type="number" id="availablePulls" placeholder="Pulls" min="0" step="1">
+                <button type="button" onclick="setPulls()">Set Pulls</button>
+            </div>
+            <div class="pity-controls">
+                <label for="pityInput">Set 5-Star Pity:</label>
+                <input type="number" id="pityInput" min="0" max="79" placeholder="Enter your current pity">
+                <button type="button" onclick="setPity()">Set Pity</button>
+            </div>
+        </section>
+
+        <section class="banner" aria-label="Featured convene banner">
+            <<div class="banner-copy">
+    <div class="banner-title-row">
+        <span class="banner-kicker" id="bannerTitle">RESONATOR CONVENE</span>
+        <button
+            class="banner-switch"
+            type="button"
+            onclick="switchBanner()"
+            aria-label="Switch between resonator and weapon convene"
+            title="Switch banner"
+        >
+            ↻
+        </button>
+    </div>
+    <span class="banner-subtitle" id="bannerSubtitle">LIMITED CHARACTER EVENT</span>
+</div>
+        </section>
+
+        <section class="pity-display" aria-label="Current pity">
+            <div class="pity-card five-star-pity">
+                <div class="pity-heading">
+                    <span>5-Star Pity</span>
+                    <strong id="fiveStarPityText">0 / 80</strong>
+                </div>
+                <div class="pity-track" id="fiveStarPityBar" role="progressbar"
+                     aria-label="5-star pity progress" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0">
+                    <div class="pity-fill" id="fiveStarPityFill"></div>
+                </div>
+                <span class="pity-note">5-star hard pity</span>
+            </div>
+            <div class="pity-card four-star-pity">
+                <div class="pity-heading">
+                    <span>4-Star Pity</span>
+                    <strong id="fourStarPityText">0 / 10</strong>
+                </div>
+                <div class="pity-track" id="fourStarPityBar" role="progressbar"
+                     aria-label="4-star pity progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                    <div class="pity-fill" id="fourStarPityFill"></div>
+                </div>
+                <span class="pity-note">4-star-or-higher hard pity</span>
+            </div>
+        </section>
+        <section class="featured-showcase">
+    <img
+        id="featuredBannerArt"
+        src="resources/anna-drip-marketing-2560x1440p.webp"
+        alt="Anna featured resonator banner"
+    >
+</section>
+
+        <div class="pull-controls">
+            <button class="pull-button" type="button" onclick="makePull(1)">Pull x1</button>
+            <button class="pull-button" type="button" onclick="makePull(10)">Pull x10</button>
+        </div>
+
+        <section class="side-by-side">
+            <div class="tracker">
+                <h3>Pulls Tracker</h3>
+                <p>Pulls Made: <span id="pullsMade">0</span></p>
+                <p>Pulls Left: <span id="pullsLeft">0</span></p>
+                <p>Total 4 Star Pulls: <span id="total-4-star">0</span></p>
+                <p>Total 5 Star Pulls: <span id="total-5-star">0</span></p>
+                <p>Featured 4 Star Pulls: <span id="featured-4-star">0</span></p>
+                <p>Featured 5 Star Pulls: <span id="featured-5-star">0</span></p>
+                <div class="coral-tracker">
+                    <h3>Estimated Obtained Corals</h3>
+                    <p>Total Estimated Corals: <span id="estimatedCorals">0</span></p>
+                </div>
+            </div>
+
+            <div class="results">
+                <h2>Results:</h2>
+                <div id="results" class="result-list" aria-live="polite">Your results will appear here!</div>
+                <h3>5 Star Featured Characters:</h3>
+                <div id="featuredResults" class="featured-result-list" aria-live="polite">
+                    No 5 star featured characters yet.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="resources/script.js"></script>
+</body>
+</html>
